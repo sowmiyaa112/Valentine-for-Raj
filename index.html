@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Raj, My Valentine Forever 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ffb6c1, #ff5f8f);
+      font-family: 'Georgia', serif;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-width: 560px;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.25rem;
+      line-height: 1.65;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 15px 38px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff2f6d;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.15);
+      background: #ff004c;
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #666;
+      position: absolute;
+      left: 60%;
+    }
+
+    .love {
+      display: none;
+      font-size: 1.6rem;
+      margin-top: 30px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 22px;
+      animation: float 6s linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_5c7bfa4f90.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Raj 💍</h1>
+    <p>
+      From the moment you walked into my life,<br>
+      something in my heart felt like home.<br><br>
+
+      Raj, you are my favorite thought,<br>
+      my safest place, and my forever dream.<br><br>
+
+      So tell me, my love…<br>
+      will you be my Valentine<br>
+      not just today, but for all our tomorrows? 💖
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES, FOREVER 💘</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="love" id="loveMessage">
+      You chose me, Raj 🥹💍<br>
+      And I choose you—again and again.<br>
+      Forever starts now 💖✨
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveMessage = document.getElementById("loveMessage");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 400 - 200;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      loveMessage.style.display = "block";
+      yesBtn.innerText = "FOREVER 💍";
+      yesBtn.disabled = true;
+      createHearts();
+    });
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 22 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }, 280);
+    }
+  </script>
+
+</body>
+</html>
